@@ -1,0 +1,94 @@
+#include <iostream>
+using namespace std;
+
+
+void input(int matrix[][3]) {
+	// Unos() - unos elemenata matrica
+	cout << "Enter the number of goals: " << endl;
+	for (int i = 0;i < 3;i++) {
+		for (int j = 0;j < 3;j++) {
+			cin >> matrix[i][j];
+		}
+	}
+}
+
+void display(int matrix[][3]) {
+	// Ispis() - ispis elemenata matrice
+	for (int i = 0;i < 3;i++) {
+		for (int j = 0;j < 3;j++) {
+			cout << matrix[i][j] << " ";
+		}
+		cout << endl;
+	}
+}
+
+void goalSum(int matrix[][3]) {
+// UkupnoGolova() - racuna ukupan broj postignutih golova za jednu ekipu
+	int sum = 0;
+	for (int i = 0;i < 3;i++) {
+		for (int j = 0;j < 3;j++) {
+			sum += matrix[i][j];
+		}
+		cout << "Team number " << i + 1 << " has scored " << sum << " goals" << endl;
+		sum = 0;
+	}
+}
+
+void bestTeam(int matrix[][3]) {
+	// NajboljaEkipa() - pronalazi ekipu koja je postigla najvise golova
+	int teamIndex;
+	int goalSum = 0;
+	int bestGoalSum = 0;
+	for (int i = 0;i < 3;i++) {
+		for (int j = 0;j < 3;j++) {
+			goalSum += matrix[i][j];
+		}
+		if (goalSum > bestGoalSum) {
+			bestGoalSum = goalSum;
+			teamIndex = i + 1;
+		}
+		goalSum = 0;
+	}
+	cout << "Team number " << teamIndex << " has scored the greatest number of goals (" << bestGoalSum << ")" << endl;
+}
+
+void noGoals(int matrix[][3]) {
+	// BezGolova() - pronalazi koliko je utakmica svaka ekipa odigrala bez postignutog gola
+	int noGoalCount = 0;
+	for (int i = 0;i < 3;i++) {
+		for (int j = 0;j < 3;j++) {
+			if (matrix[i][j] == 0) {
+				noGoalCount++;
+			}
+		}
+	}
+	cout << "Number of matches with no goals scored: " << noGoalCount << endl;
+}
+
+void goalAvg(int matrix[][3]) {
+	// Prosjek() - racuna prosjecan broj golova po utakmici za svaku ekipu
+	int goalSum = 0;
+	for (int i = 0;i < 3;i++) {
+		for (int j = 0;j < 3;j++) {
+			goalSum += matrix[i][j];
+		}
+		
+		cout << "Team number " << i + 1 << " has scored an average of " << float(goalSum / 3) << " goals per game" << endl;
+		goalSum = 0;
+	}
+}
+
+int main() {
+	/*
+		Definisati matricu 3x3.
+		Redovi matricu su ekipe, a kolone golovi na utakmici.
+		Korisnik unosi broj postignutih golova svake ekipe.
+	*/
+	int matrix[3][3];
+	input(matrix);
+	display(matrix);
+	goalSum(matrix);
+	bestTeam(matrix);
+	noGoals(matrix);
+	goalAvg(matrix);
+}
