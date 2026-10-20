@@ -1,0 +1,138 @@
+#include <iostream>
+using namespace std;
+
+/*
+1.Definisati matricu A 3x3, definisati matricu B 3x3 i uraditi sljedeće:
+*/
+
+void input(int matrix[][3]) {
+	cout << "Enter the elements of your 3x3 matrix: " << endl;
+	for (int i = 0;i < 3;i++) {
+		for (int j = 0;j < 3;j++) {
+			cin >> matrix[i][j];
+		}
+	}
+	cout << endl;
+}
+
+void createNDisplayC(int matrixA[][3], int matrixB[][3], int matrixC[][3]) {
+	//  a)Napraviti funkciju koja će od ove dvije matrice napraviti matricu C na način da će sabarati matricu A i matricu B.
+	//  Funkcija treba da ispiše novu matricu C.
+	for (int i = 0;i < 3;i++) {
+		for (int j = 0;j < 3;j++) {
+			matrixC[i][j] = matrixA[i][j] + matrixB[i][j];
+		}
+	}
+	cout << endl;
+	cout << "Matrix C (A+B): " << endl;
+	for (int i = 0;i < 3;i++) {
+		for (int j = 0;j < 3;j++) {
+			cout << matrixC[i][j] << " ";
+		}
+		cout << endl;
+	}
+}
+void displayAB(int matrixA[][3], int matrixB[][3]) {
+	// b)Napraviti funkciju koja će ispisati matricu A i matricu B.
+	cout << "Matrix A: " << endl;
+	for (int i = 0;i < 3;i++) {
+		for (int j = 0;j < 3;j++) {
+			cout << matrixA[i][j] << " ";
+		}
+		cout << endl;
+	}
+
+	cout << endl;
+	cout << "Matrix B: " << endl;
+	for (int i = 0;i < 3;i++) {
+		for (int j = 0;j < 3;j++) {
+			cout << matrixB[i][j] << " ";
+		}
+		cout << endl;
+	}
+}
+
+void squareA(int matrixA[][3]) {
+	// c)Napraviti funkciju kvadriraj koja će sve parne elemente matrice A kvadrirati i ispisati.
+	for (int i = 0;i < 3;i++) {
+		for (int j = 0;j < 3;j++) {
+			if (matrixA[i][j] % 2 == 0) {
+				matrixA[i][j] = pow(matrixA[i][j], 2);
+			}
+		}
+		cout << endl;
+	}
+
+	cout << "Matrix A (^2): " << endl;
+	for (int i = 0;i < 3;i++) {
+		for (int j = 0;j < 3;j++) {
+			cout << matrixA[i][j] << " ";
+		}
+		cout << endl;
+	}
+}
+
+/*
+2.Definisati matricu 3x3.
+
+*/
+
+void calcSum(int matrix[][3]) {
+// a)Napraviti funkciju sumiraj koja vraća sumu svih elemenata veći od 5 iznad glavne dijagonale.
+	int sum = 0;
+	int j = 2;
+	for (int i = 0;i < 3;i++) {
+		for (int j = 0;j < 3;j++) {
+			if (j > i) {
+				if (matrix[i][j] > 5) {
+					sum += matrix[i][j];
+				}
+			}
+		}
+	}
+	cout << "Sum of the elements greater than 5 above the main diagonal: " << sum << endl;
+}
+
+void calcAvg(int matrix[][3]) {
+// b)Napraviti funkciju izračunaj prosjek koja će se vratiti prosjek svih elemenata sporedne dijagonale.
+	int sum = 0;
+	float avg = 0;
+	int j = 2;
+	for (int i = 0;i < 3;i++) {
+		sum += matrix[i][j];
+		j--;
+	}
+	avg = float(sum) / 3;
+	cout << "Sum: " << sum << endl;
+	cout << "Average of the elements of the opposite diagonal: " << avg << endl;
+}
+
+void calcSumSec(int matrix[][3]) {
+// c)Napraviti funkciju koja će izračunati sumu svih elemenata drugog reda matrice.
+	int sum = 0;
+	int i = 1;
+	for (int j = 0;j < 3;j++) {
+		sum += matrix[i][j];
+	}
+	cout << "Sum of the elements of the second row: " << sum << endl;
+}
+
+
+int main() {
+	int matrix[3][3];
+	input(matrix);
+	calcSum(matrix);
+	calcAvg(matrix);
+	calcSumSec(matrix);
+	
+	/*
+	int matrixA[3][3];
+	int matrixB[3][3];
+	int matrixC[3][3];
+	input(matrixA);
+	input(matrixB);
+	createNDisplayC(matrixA, matrixB, matrixC);
+	displayAB(matrixA, matrixB);
+	squareA(matrixA);
+	*/
+}
